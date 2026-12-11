@@ -1,780 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Freeze Studios — Mobile Games</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --gold: #c9a84c;
-    --gold-light: #f0d080;
-    --deep: #0a0e1a;
-    --navy: #111827;
-    --card: #151e30;
-    --text: #e8e0d0;
-    --muted: #8a9ab5;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--deep);
-    color: var(--text);
-    font-family: 'Lato', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 60px 20px;
-    position: relative;
-    background:
-      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, rgba(30,60,120,0.25) 0%, transparent 60%),
-      radial-gradient(ellipse at 50% 100%, rgba(10,14,26,1) 0%, transparent 70%),
-      linear-gradient(160deg, #0a0e1a 0%, #0d1525 50%, #0a0e1a 100%);
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
-      radial-gradient(1px 1px at 60% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.25) 0%, transparent 100%),
-      radial-gradient(1px 1px at 40% 75%, rgba(255,255,255,0.2) 0%, transparent 100%),
-      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.35) 0%, transparent 100%),
-      radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 55% 50%, rgba(255,255,255,0.2) 0%, transparent 100%),
-      radial-gradient(1px 1px at 30% 55%, rgba(255,255,255,0.25) 0%, transparent 100%);
-    pointer-events: none;
-  }
-
-  .logo-wrap {
-    margin-bottom: 32px;
-    animation: fadeDown 1s ease both;
-  }
-
-  .logo-icon {
-    width: 140px;
-    height: 140px;
-    border-radius: 22px;
-    border: 2px solid rgba(201,168,76,0.4);
-    box-shadow: 0 0 40px rgba(201,168,76,0.15), 0 8px 32px rgba(0,0,0,0.5);
-    background: linear-gradient(135deg, #1a2540, #0d1525);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin: 0 auto 16px;
-  }
-
-  .logo-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .studio-name {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(28px, 5vw, 48px);
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: fadeDown 1s ease 0.1s both;
-  }
-
-  .studio-tagline {
-    font-size: 14px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 8px;
-    animation: fadeDown 1s ease 0.2s both;
-  }
-
-  .hero-divider {
-    width: 80px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 32px auto;
-    animation: fadeIn 1s ease 0.3s both;
-  }
-
-  .hero-desc {
-    max-width: 520px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--muted);
-    animation: fadeIn 1s ease 0.4s both;
-  }
-
-  /* APPS SECTION */
-  .section {
-    padding: 80px 20px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .section-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(18px, 3vw, 26px);
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 48px;
-  }
-
-  .apps-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px;
-  }
-
-  .app-card {
-    flex: 0 1 calc(33.333% - 16px);
-    min-width: 250px;
-    background: var(--card);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: 16px;
-    padding: 32px;
-    text-align: center;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeUp 0.8s ease both;
-  }
-
-  .app-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(201,168,76,0.4);
-    box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(201,168,76,0.08);
-  }
-
-  .app-icon {
-    width: 80px;
-    height: 80px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #1a3a5c, #0d1525);
-    border: 1px solid rgba(201,168,76,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin: 0 auto 20px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-  }
-
-  .app-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .app-name {
-    font-family: 'Cinzel', serif;
-    font-size: 20px;
-    color: var(--gold-light);
-    margin-bottom: 10px;
-  }
-
-  .app-desc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 20px;
-  }
-
-  .app-badge {
-    display: inline-block;
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-
-  .badge-live {
-    background: rgba(40,180,80,0.15);
-    color: #5dd88a;
-    border: 1px solid rgba(40,180,80,0.3);
-  }
-
-  .badge-coming {
-    background: rgba(201,168,76,0.1);
-    color: var(--gold);
-    border: 1px solid rgba(201,168,76,0.2);
-  }
-
-  .platform-links {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn-download {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 18px;
-    background: linear-gradient(135deg, var(--gold), #a87830);
-    color: #0a0e1a;
-    font-family: 'Lato', sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: opacity 0.2s;
-  }
-
-  .btn-download:hover { opacity: 0.85; }
-
-
-  /* RICO PHOTO */
-  .app-photo {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border: 1px solid rgba(201,168,76,0.2);
-  }
-
-  /* GAMEPLAY */
-  .gameplay-group { margin-bottom: 48px; }
-
-  .gameplay-group h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 16px;
-    color: var(--gold-light);
-    letter-spacing: 0.1em;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .shots {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .shots img {
-    width: 200px;
-    aspect-ratio: 1 / 2.05;
-    object-fit: cover;
-    border-radius: 22px;
-    border: 2px solid rgba(201,168,76,0.25);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.5);
-  }
-
-  /* ABOUT */
-  .about-section {
-    padding: 70px 20px;
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .about-section h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(18px, 3vw, 26px);
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-
-  .about-section p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--muted);
-  }
-
-  /* WORK WITH US */
-  .work-section {
-    padding: 80px 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .work-intro {
-    max-width: 600px;
-    margin: -24px auto 40px;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--muted);
-  }
-
-  .work-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    margin-bottom: 40px;
-  }
-
-  .work-card {
-    flex: 1 1 250px;
-    max-width: 300px;
-    background: var(--card);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: 14px;
-    padding: 28px 24px;
-  }
-
-  .work-card h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 16px;
-    color: var(--gold-light);
-    margin-bottom: 10px;
-  }
-
-  .work-card p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  /* PARTNERSHIP */
-  .partnership-section {
-    background: var(--navy);
-    border-top: 1px solid rgba(201,168,76,0.1);
-    border-bottom: 1px solid rgba(201,168,76,0.1);
-    padding: 70px 20px;
-    text-align: center;
-  }
-
-  .partnership-inner {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .partnership-logo {
-    width: 140px;
-    margin: 0 auto 24px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #ffffff;
-    padding: 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  }
-
-  .partnership-logo img {
-    width: 100%;
-    display: block;
-  }
-
-  .partnership-inner h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(16px, 3vw, 22px);
-    color: var(--gold);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-
-  .partnership-inner p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .btn-visit {
-    display: inline-block;
-    padding: 12px 28px;
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background 0.2s;
-  }
-
-  .btn-visit:hover { background: rgba(201,168,76,0.1); }
-
-  /* PRIVACY POLICY */
-  .privacy-section {
-    background: var(--deep);
-    padding: 80px 20px;
-  }
-
-  .privacy-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .privacy-inner h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(18px, 3vw, 26px);
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 48px;
-  }
-
-  .privacy-inner h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 15px;
-    color: var(--gold-light);
-    letter-spacing: 0.1em;
-    margin: 32px 0 12px;
-  }
-
-  .privacy-inner p, .privacy-inner li {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .privacy-inner ul {
-    padding-left: 20px;
-    margin-bottom: 12px;
-  }
-
-  .privacy-inner a {
-    color: var(--gold);
-    text-decoration: none;
-  }
-
-  /* CONTACT */
-  .contact-section {
-    padding: 80px 20px;
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .contact-section h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(18px, 3vw, 26px);
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-
-  .contact-section p {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 16px;
-  }
-
-  .contact-email {
-    font-size: 18px;
-    color: var(--gold-light);
-    font-weight: 700;
-    letter-spacing: 0.05em;
-  }
-
-  /* FOOTER */
-  footer {
-    background: #060910;
-    text-align: center;
-    padding: 32px 20px;
-    font-size: 12px;
-    color: #3a4a5a;
-    letter-spacing: 0.1em;
-    border-top: 1px solid rgba(255,255,255,0.04);
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 32px;
-    background: rgba(10,14,26,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(201,168,76,0.1);
-  }
-
-  .nav-brand {
-    font-family: 'Cinzel', serif;
-    font-size: 15px;
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  @media (max-width: 800px) {
-    .app-card { flex: 1 1 100%; }
-  }
-
-  @media (max-width: 480px) {
-    .nav-links { display: none; }
-    nav { justify-content: center; }
-  }
-</style>
+<title>Brain Freeze Studios — Free Mobile Games</title>
+<meta name="description" content="Brain Freeze Studios makes free mobile games for iOS and Android: Sudoku Quest, Card Vault, Shatter Shot and Scrap Escape.">
+<meta name="claude:search" content="Website for Brain Freeze Studios, an independent mobile game developer. Shows its free iOS and Android games with store buttons, a page for each game with features and framed screenshots, plus a privacy policy and contact details. Dark navy and gold look with animated headings and a drifting ember effect.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.className='';</script>
 </head>
 <body>
 
 <nav>
-  <a href="#" class="nav-brand">Brain Freeze Studios</a>
+  <a href="#" class="nav-brand"><img src="img/logo-brain-freeze.png" alt="">Brain Freeze Studios</a>
   <ul class="nav-links">
     <li><a href="#apps">Apps</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#work">Work With Us</a></li>
     <li><a href="https://rslsolution.ca" target="_blank" rel="noopener">RSL</a></li>
-    <li><a href="#privacy">Privacy</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="#privacy">Privacy</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="logo-wrap">
-    <div class="logo-icon">
-      <img src="IMG_5225 2.PNG" alt="Brain Freeze Studios logo">
-    </div>
-    <div class="studio-name">Brain Freeze Studios</div>
-    <div class="studio-tagline">Independent Mobile Game Developer</div>
-  </div>
+  <canvas id="embers"></canvas>
+  <div class="logo-icon"><img src="img/logo-brain-freeze.png" alt="Brain Freeze Studios logo"></div>
+  <div class="studio-name">Brain Freeze Studios</div>
+  <div class="studio-tagline">Independent Mobile Game Developer</div>
   <div class="hero-divider"></div>
-  <p class="hero-desc">We craft thoughtfully designed mobile games that challenge the mind and delight the senses. Based in Arnprior, Ontario, Canada.</p>
+  <p class="hero-desc">We craft thoughtfully designed mobile games that challenge the mind and delight the senses. Every one is free to play. Based in Arnprior, Ontario, Canada.</p>
+  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
 <!-- APPS -->
 <section class="section" id="apps">
-  <div class="section-title">Our Apps</div>
+  <div class="section-title reveal">Our Apps</div>
   <div class="apps-grid">
-
-    <div class="app-card">
-      <div class="app-icon">
-        <img src="sudoku-quest-icon..png" alt="Sudoku Quest icon">
-      </div>
+    <div class="app-card reveal" style="--d:0.00s">
+      <a class="icon-link" href="sudoku-quest.html" aria-label="More about Sudoku Quest">
+        <div class="app-icon"><img src="img/icon-sudoku-quest.png" alt="Sudoku Quest icon"></div>
+        <span class="tap-hint">Tap icon for more</span>
+      </a>
       <div class="app-name">Sudoku Quest</div>
       <p class="app-desc">Classic Sudoku reimagined with themed worlds, atmospheric music, and stunning visuals. Navigate the Numbers across six unique realms.</p>
-      <span class="app-badge badge-live">Now on iOS &amp; Android</span>
-      <div class="platform-links">
-        <a href="https://apps.apple.com/ca/app/sudoku-quest/id6779312491" class="btn-download" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=com.brainfreezestudios.sudokuworlds" class="btn-download" target="_blank" rel="noopener">Google Play</a>
-      </div>
+      <div class="badge-row"><span class="app-badge badge-live">Now on iOS &amp; Android</span><span class="free-pill">Free</span></div>
+      <div class="platform-links"><a class="store-btn" href="https://apps.apple.com/ca/app/sudoku-quest/id6779312491" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="#1d8cf8"/><path d="M8 17.5 12 6.5l4 11M9.6 14h4.8M6.5 17.5h3M14.5 17.5h3" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.brainfreezestudios.sudokuworlds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6z" fill="#00d2ff"/><path d="M16.2 15.2 13 12l3.2-3.2 4 2.3c.9.5.9 1.4 0 1.9z" fill="#ffd400"/><path d="M13 12 3.6 21.6c.4.3 1 .3 1.6 0l11-6.4z" fill="#ff3a44"/><path d="M13 12 3.6 2.4c.4-.3 1-.3 1.6 0l11 6.4z" fill="#00f076"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
     </div>
-
-    <div class="app-card">
-      <div class="app-icon">
-        <img src="card-vault-icon.png" alt="Card Vault icon">
-      </div>
+    <div class="app-card reveal" style="--d:0.08s">
+      <a class="icon-link" href="card-vault.html" aria-label="More about Card Vault">
+        <div class="app-icon"><img src="img/icon-card-vault.png" alt="Card Vault icon"></div>
+        <span class="tap-hint">Tap icon for more</span>
+      </a>
       <div class="app-name">Card Vault</div>
       <p class="app-desc">A card platform bringing your favorite classic card games together in one polished, elegant collection.</p>
-      <span class="app-badge badge-live">Now on iOS &amp; Android</span>
-      <div class="platform-links">
-        <a href="https://apps.apple.com/ca/app/id6801581939" class="btn-download" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=com.brainfreezestudios.cardvault" class="btn-download" target="_blank" rel="noopener">Google Play</a>
-      </div>
+      <div class="badge-row"><span class="app-badge badge-live">Now on Android</span><span class="free-pill">Free</span></div>
+      <div class="platform-links"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.brainfreezestudios.cardvault" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6z" fill="#00d2ff"/><path d="M16.2 15.2 13 12l3.2-3.2 4 2.3c.9.5.9 1.4 0 1.9z" fill="#ffd400"/><path d="M13 12 3.6 21.6c.4.3 1 .3 1.6 0l11-6.4z" fill="#ff3a44"/><path d="M13 12 3.6 2.4c.4-.3 1-.3 1.6 0l11 6.4z" fill="#00f076"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
     </div>
-
-    <div class="app-card">
-      <div class="app-icon">
-        <img src="shatter-shot-icon.png" alt="Shatter Shot icon">
-      </div>
+    <div class="app-card reveal" style="--d:0.16s">
+      <a class="icon-link" href="shatter-shot.html" aria-label="More about Shatter Shot">
+        <div class="app-icon"><img src="img/icon-shatter-shot.png" alt="Shatter Shot icon"></div>
+        <span class="tap-hint">Tap icon for more</span>
+      </a>
       <div class="app-name">Shatter Shot</div>
       <p class="app-desc">A fast, satisfying shooting gallery. Blast clay targets, win carnival tickets, and chase the perfect score.</p>
-      <span class="app-badge badge-coming">Coming Soon</span>
+      <div class="badge-row"><span class="app-badge badge-live">Now on Android</span><span class="free-pill">Free</span></div>
+      <div class="platform-links"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.brainfreezestudios.shattershot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6z" fill="#00d2ff"/><path d="M16.2 15.2 13 12l3.2-3.2 4 2.3c.9.5.9 1.4 0 1.9z" fill="#ffd400"/><path d="M13 12 3.6 21.6c.4.3 1 .3 1.6 0l11-6.4z" fill="#ff3a44"/><path d="M13 12 3.6 2.4c.4-.3 1-.3 1.6 0l11 6.4z" fill="#00f076"/></svg><span><small>Get it on</small><b>Google Play</b></span></a><span class="store-btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="#1d8cf8"/><path d="M8 17.5 12 6.5l4 11M9.6 14h4.8M6.5 17.5h3M14.5 17.5h3" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>iOS</small><b>Coming soon</b></span></span></div>
     </div>
-
-    <div class="app-card">
-      <div class="app-icon">
-        <img src="scrap-escape-icon.png" alt="Scrap Escape icon">
-      </div>
+    <div class="app-card reveal" style="--d:0.24s">
+      <a class="icon-link" href="scrap-escape.html" aria-label="More about Scrap Escape">
+        <div class="app-icon"><img src="img/icon-scrap-escape.png" alt="Scrap Escape icon"></div>
+        <span class="tap-hint">Tap icon for more</span>
+      </a>
       <div class="app-name">Scrap Escape</div>
       <p class="app-desc">Guide a crew of scrappy little robots out of the scrapyard in this clever rescue puzzle.</p>
-      <span class="app-badge badge-coming">Coming Soon</span>
+      <div class="badge-row"><span class="app-badge badge-coming">Coming Soon</span><span class="free-pill">Free</span></div>
+      
     </div>
-
-    <div class="app-card">
-      <img class="app-photo" src="rico-rico-front.jpg" alt="Rico Rico restaurant front">
-      <div class="app-icon">
-        <img src="IMG_5151.jpg" alt="Rico Rico logo">
-      </div>
+    <div class="app-card reveal" style="--d:0.32s">
+      <img class="app-photo" src="img/rico-rico-front.jpg" alt="Rico Rico restaurant front">
+      <div class="app-icon"><img src="img/icon-rico-rico.png" alt="Rico Rico logo"></div>
       <div class="app-name">Rico Rico</div>
       <p class="app-desc">Cuba's first restaurant app for the people. Browse the menu, explore daily specials, and experience Cuban cuisine like never before.</p>
-      <span class="app-badge badge-coming">Coming Soon</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- GAMEPLAY -->
-<section class="section" id="gameplay" style="padding-top:0;">
-  <div class="section-title">See It In Action</div>
-
-  <div class="gameplay-group">
-    <h3>Sudoku Quest</h3>
-    <div class="shots">
-      <img src="sudoku-quest-1.jpg" alt="Sudoku Quest gameplay: medieval dungeon world" loading="lazy">
-      <img src="sudoku-quest-2.jpg" alt="Sudoku Quest gameplay: pool hall world" loading="lazy">
-      <img src="sudoku-quest-3.jpg" alt="Sudoku Quest gameplay: underwater world" loading="lazy">
+      <div class="badge-row"><span class="app-badge badge-coming">Coming Soon</span></div>
     </div>
   </div>
-
-  <div class="gameplay-group">
-    <h3>Card Vault</h3>
-    <div class="shots">
-      <img src="card-vault-1.jpg" alt="Card Vault gameplay: War" loading="lazy">
-      <img src="card-vault-2.jpg" alt="Card Vault gameplay: Klondike solitaire" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about-section" id="about">
-  <h2>About Brain Freeze Studios</h2>
-  <p>Brain Freeze Studios is an independent studio crafting mobile games with care, from first sketch to the App Store and Google Play. We design, build, and publish every title in-house, proudly based in Arnprior, Ontario, Canada.</p>
-</section>
-
-<!-- WORK WITH US -->
-<section class="work-section" id="work">
-  <div class="section-title">Work With Us</div>
-  <p class="work-intro">Running a local business without a good website? We build clean, fast sites and small digital tools for small businesses.</p>
-  <div class="work-grid">
-    <div class="work-card">
-      <h3>Websites</h3>
-      <p>A clean, mobile-friendly website for your shop, restaurant, or trade business, so customers can find you.</p>
-    </div>
-    <div class="work-card">
-      <h3>AI &amp; Automation</h3>
-      <p>Practical AI tools for small businesses, such as automated phone ordering and customer replies.</p>
-    </div>
-    <div class="work-card">
-      <h3>Custom Apps</h3>
-      <p>Have an app idea? Tell us what you need and your rough budget, and we'll talk it through.</p>
-    </div>
-  </div>
-  <a href="mailto:rslsolutioncanada@yahoo.com?subject=Website%20or%20app%20inquiry" class="btn-download">Get in Touch</a>
 </section>
 
 <!-- RSL PARTNERSHIP -->
 <section class="partnership-section" id="partnership">
-  <div class="partnership-inner">
-    <div class="partnership-logo">
-      <img src="rsl-logo.png" alt="RSL Solution logo">
-    </div>
-    <h2>Proud to Partner With RSL</h2>
-    <p>Brain Freeze Studios is proud to announce our partnership with RSL Solution. Beyond building games, our team collaborates with RSL to deliver AI integration, website development, and full-scale digital solutions for businesses looking to grow.</p>
+  <div class="partnership-inner reveal">
+    <p class="partner-lead">Running a local business without a good website? We build clean, fast sites and small digital tools for small businesses.</p>
+    <p class="partner-eyebrow">Brain Freeze Studios is proud to partner with</p>
+    <a class="partnership-logo" href="https://rslsolution.ca" target="_blank" rel="noopener"><img src="img/rsl-logo.png" alt="RSL Solution logo"></a>
+    <p>Beyond building games, our team collaborates with RSL to deliver AI integration, website development, and full-scale digital solutions for businesses looking to grow.</p>
     <p>If you're interested in AI, website, or technology integration for your own business, RSL is ready to help.</p>
-    <a href="https://rslsolution.ca" class="btn-visit" target="_blank">Visit RSL</a>
+    <a href="https://rslsolution.ca" class="btn-visit" target="_blank" rel="noopener">Visit RSL</a>
   </div>
 </section>
 
-<!-- PRIVACY POLICY -->
-<section class="privacy-section" id="privacy">
-  <div class="privacy-inner">
-    <h2>Privacy Policy</h2>
-
-    <p>Last updated: June 2026</p>
-    <p>This Privacy Policy applies to all applications developed and published by Brain Freeze Studios, including Sudoku Quest, Card Vault, and Rico Rico.</p>
-
-    <h3>1. Information We Collect</h3>
-    <p>Our apps are designed with your privacy in mind. We do not collect, store, or transmit any personally identifiable information to external servers. All data including your player name, game progress, settings, and coin balance is stored locally on your device only.</p>
-
-    <h3>2. Data Storage</h3>
-    <p>Brain Freeze Studios apps save everything locally on your device. This includes:</p>
-    <ul>
-      <li>Player name and password (stored locally, never transmitted)</li>
-      <li>Game progress and statistics</li>
-      <li>App settings and preferences</li>
-      <li>In-app currency (coins) balance</li>
-    </ul>
-
-    <h3>3. Advertising</h3>
-    <p>Our apps may display advertisements to support free access. Future versions may integrate third-party advertising networks. When implemented, these networks may collect anonymized usage data in accordance with their own privacy policies. We will update this policy accordingly.</p>
-
-    <h3>4. Children's Privacy</h3>
-    <p>Brain Freeze Studios apps are designed to be family-friendly and suitable for all ages. We do not knowingly collect personal information from children under 13. Our apps do not require account registration with any external service.</p>
-
-    <h3>5. Third-Party Services</h3>
-    <p>Our apps do not currently integrate any third-party analytics, tracking, or data collection services. Any future integrations will be disclosed in an updated Privacy Policy.</p>
-
-    <h3>6. Security</h3>
-    <p>Since all data is stored locally on your device, the security of your information is protected by your device's own security features. We recommend keeping your device software up to date.</p>
-
-    <h3>7. Changes to This Policy</h3>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of our apps after changes constitutes acceptance of the updated policy.</p>
-
-    <h3>8. Contact Us</h3>
-    <p>If you have any questions about this Privacy Policy or our apps, please contact us at:</p>
-    <p><strong style="color: var(--gold-light);">Brain Freeze Studios</strong><br>
-    Arnprior, Ontario, Canada<br>
-    Email: <a href="mailto:rslsolutioncanada@yahoo.com">rslsolutioncanada@yahoo.com</a></p>
-  </div>
+<!-- ABOUT -->
+<section class="about-section reveal" id="about">
+  <h2>About Brain Freeze Studios</h2>
+  <p>Brain Freeze Studios is an independent studio crafting mobile games with care, from first sketch to the App Store and Google Play. We design, build, and publish every title in-house, proudly based in Arnprior, Ontario, Canada.</p>
 </section>
 
 <!-- CONTACT -->
-<section class="contact-section" id="contact">
+<section class="contact-section reveal" id="contact">
   <h2>Get in Touch</h2>
   <p>Have a question about one of our apps? Found a bug? We'd love to hear from you.</p>
   <p class="contact-email">rslsolutioncanada@yahoo.com</p>
   <p style="margin-top: 24px; font-size: 13px;">We typically respond within 24-48 hours.</p>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Brain Freeze Studios. All rights reserved. | Arnprior, Ontario, Canada | Proud partner of RSL Solution</p>
-</footer>
+<!-- PRIVACY POLICY (kept at the bottom; #privacy link stays valid for store listings) -->
+<section class="privacy-section" id="privacy">
+  <div class="privacy-inner">
+    <h2>Privacy Policy</h2>
+    <p>Last updated: December 2026</p>
+    <p>This Privacy Policy applies to all apps developed and published by Brain Freeze Studios, including Sudoku Quest, Card Vault, Shatter Shot, Scrap Escape and Rico Rico, and to this website.</p>
 
+    <h3>1. Information We Collect</h3>
+    <p>We do not ask for your name, email address or phone number, and we do not run servers that collect your personal information. Your player name, game progress, settings, statistics and in-game currency are stored on your device only.</p>
+
+    <h3>2. Data Stored on Your Device</h3>
+    <p>Our apps save the following on your device:</p>
+    <ul>
+      <li>Player name and password, if you create a profile (stored locally, never transmitted to us)</li>
+      <li>Game progress, scores and statistics</li>
+      <li>Settings and preferences</li>
+      <li>In-game currency balances, such as coins, chips and tickets</li>
+    </ul>
+    <p>Profiles exist only on the device where you created them. Where an app offers a Delete Account option, using it removes your profile and saved progress from your device. Uninstalling an app also removes its local data. You can also email us with any request about your data.</p>
+
+    <h3>3. Advertising</h3>
+    <p>Our apps are free to download and play, and are supported by advertising served by Google AdMob. To show and measure ads, AdMob may collect and use information such as your device's advertising identifier, IP address and how you interact with ads. Ads may be personalized or non-personalized depending on your device settings, your region and the choices you make. Where the law or your device requires it, you will be asked for your consent first, and your choice is respected.</p>
+    <p>Some ads are optional rewarded videos that you choose to watch in exchange for in-game rewards. You can reset or limit your advertising identifier at any time in your device's privacy settings. To learn how Google handles data, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.</p>
+
+    <h3>4. Children's Privacy</h3>
+    <p>Our apps are not directed at children under 13, and some of our apps are intended for adults only. Each app's age rating is shown on its store listing. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will help remove it.</p>
+
+    <h3>5. Third-Party Services</h3>
+    <p>Apart from Google AdMob for advertising, our apps do not use third-party analytics or tracking services. The Apple App Store and Google Play handle downloads and may share anonymous crash and performance reports with us, under their own privacy policies. If we add any further third-party service, we will update this policy.</p>
+
+    <h3>6. This Website</h3>
+    <p>This website does not use cookies of its own and does not use analytics. Its fonts are loaded from Google Fonts, which means your browser makes a request to Google when you visit. If you email us, we use your message only to reply to you.</p>
+
+    <h3>7. Security</h3>
+    <p>Because your game data is stored on your device, it is protected by your device's own security features. We recommend keeping your device software up to date.</p>
+
+    <h3>8. Changes to This Policy</h3>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a new revision date. Continued use of our apps after a change means you accept the updated policy.</p>
+
+    <h3>9. Contact Us</h3>
+    <p>If you have any questions about this Privacy Policy or our apps, please contact us:</p>
+    <p><strong style="color: var(--gold-light);">Brain Freeze Studios</strong><br>
+    Arnprior, Ontario, Canada<br>
+    Email: <a href="mailto:rslsolutioncanada@yahoo.com">rslsolutioncanada@yahoo.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Brain Freeze Studios. All rights reserved. | Arnprior, Ontario, Canada | Proud partner of RSL Solution | <a href="index.html#privacy">Privacy Policy</a></p>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
