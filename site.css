@@ -65,6 +65,12 @@ nav {
 .nav-links a:hover { color: var(--gold-light); }
 .nav-links a:hover::after { transform: scaleX(1); }
 
+.nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 9px; background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.nav-toggle span { display: block; height: 2px; background: var(--gold); border-radius: 2px; transition: transform .25s, opacity .25s; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ---------- HERO ---------- */
 .hero {
   min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -341,8 +347,12 @@ footer a:hover { color: var(--gold); }
   .box { padding: 24px 20px; }
 }
 @media (max-width: 560px) {
-  .nav-links { display: none; }
-  nav { justify-content: center; }
+  nav { padding: 12px 18px; }
+  .nav-toggle { display: flex; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(7,10,19,0.97); border-bottom: 1px solid var(--line); padding: 8px 0 14px; }
+  .nav-links.open { display: flex; animation: fadeDown .25s ease both; }
+  .nav-links li a { display: block; padding: 14px 24px; font-size: 13px; }
+  .nav-links a::after { display: none; }
   .gallery .shot.portrait img { width: 150px; }
   .shots .frame.portrait img { width: 150px; }
 }
@@ -351,3 +361,14 @@ footer a:hover { color: var(--gold); }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* gameplay videos */
+.video-row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; padding: 10px 4px 0; }
+.vid { flex: 0 0 auto; }
+.vid .frame { width: 200px; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: #000; }
+.vid-cta { text-align: center; margin-top: 22px; }
+.follow { margin-top: 18px; font-size: 13px; }
+.tt-link { color: var(--gold-light); text-decoration: none; letter-spacing: .08em; border-bottom: 1px solid rgba(201,168,76,.4); padding-bottom: 2px; }
+.tt-link:hover { color: #fff; }
+@media (max-width: 640px) { .vid .frame { width: 128px; } .video-row { gap: 12px; } }

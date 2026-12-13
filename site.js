@@ -1,6 +1,15 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // mobile menu
+  var tg = document.querySelector('.nav-toggle'), nl = document.querySelector('.nav-links');
+  if (tg && nl) {
+    tg.addEventListener('click', function () {
+      var o = nl.classList.toggle('open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    nl.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nl.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); }); });
+  }
+
   // reveal on scroll
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
